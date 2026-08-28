@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Усі об'єкти — FORMA</title>
+<meta name="description" content="Повний каталог преміум-об'єктів FORMA у Дніпрі: апартаменти, будинки, пентхауси з фото, ціною та описом.">
+
+<!-- TODO: замінити forma.dp.ua на реальний домен після деплою -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Усі об'єкти — FORMA">
+<meta property="og:description" content="Повний каталог преміум-об'єктів FORMA у Дніпрі: апартаменти, будинки, пентхауси з фото, ціною та описом.">
+<meta property="og:url" content="https://forma.dp.ua/">
+<!-- TODO: замінити на реальне зображення 1200×630px для прев'ю в соцмережах -->
+<meta property="og:image" content="https://forma.dp.ua/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<!-- GA4: вставити тег тут -->
+<!-- Meta Pixel: вставити тут -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root{
+    --bg:#121110;
+    --bg-panel:#1c1a17;
+    --bg-panel-2:#201d19;
+    --ink:#f5f2ec;
+    --ink-muted:#a39c8f;
+    --ink-faint:#6f695f;
+    --accent:#b9905f;
+    --accent-soft:rgba(185,144,95,0.14);
+    --line:rgba(245,242,236,0.12);
+    --glass-bg:rgba(245,242,236,0.06);
+    --glass-bg-strong:rgba(245,242,236,0.10);
+    --glass-border:rgba(245,242,236,0.16);
+    --font-display:'Instrument Serif',serif;
+    --font-body:'Inter','Helvetica Neue',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --container:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);}
+  h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.08;letter-spacing:-0.01em;}
+  .accent-word{color:var(--accent);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 28px;border-radius:100px;
+    font-family:var(--font-body);font-size:14px;font-weight:600;
+    letter-spacing:0.01em;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--accent);color:#191510;}
+  .btn-primary:hover{background:#c99e6c;}
+  .btn-glass{
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+    color:var(--ink);
+  }
+  .btn-glass:hover{background:var(--glass-bg-strong);}
+
+  /* corner frame signature */
+  .frame{position:relative;}
+  .frame::before,.frame::after{
+    content:'';position:absolute;width:30px;height:30px;
+    border:2px solid var(--accent);pointer-events:none;z-index:2;
+  }
+  .frame::before{top:-11px;left:-11px;border-right:none;border-bottom:none;}
+  .frame::after{bottom:-11px;right:-11px;border-left:none;border-top:none;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+    background:rgba(18,17,16,0.35);
+    backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid rgba(245,242,236,0.08);
+    transition:background .3s ease, padding .3s ease, opacity .3s ease;
+    opacity:0;
+  }
+  .nav.fonts-ready{opacity:1;}
+  .nav.scrolled{background:rgba(18,17,16,0.72);padding:14px 32px;}
+  .logo{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:0.02em;}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    font-size:13px;letter-spacing:0.03em;text-transform:uppercase;
+    color:var(--ink-muted);font-weight:500;position:relative;padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .burger{display:none;background:none;border:1px solid var(--glass-border);border-radius:10px;width:42px;height:42px;color:var(--ink);align-items:center;justify-content:center;font-size:18px;}
+  .mobile-menu{
+    position:fixed;inset:0;background:rgba(18,17,16,0.97);
+    backdrop-filter:blur(20px);z-index:99;
+    display:none;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-family:var(--font-display);font-size:26px;color:var(--ink);}
+
+  /* ---------- HERO (scroll-driven) ---------- */
+  .hero-scroll{position:relative;height:300vh;}
+  .hero-stage{
+    position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;align-items:flex-end;padding:140px 32px 0;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:-2;transform-origin:center center;}
+  .hero-bg img,.hero-bg video{width:100%;height:100%;object-fit:cover;}
+  .hero-overlay{
+    position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg, rgba(18,17,16,0.68) 0%, rgba(18,17,16,0.5) 30%, rgba(18,17,16,0.85) 85%, var(--bg) 100%);
+  }
+  .hero-inner{max-width:var(--container);margin:0 auto;width:100%;padding-bottom:120px;opacity:0;}
+  .hero-inner .eyebrow{text-shadow:0 2px 12px rgba(0,0,0,0.7);}
+  .hero-inner h1{
+    font-size:clamp(2.6rem, 6.4vw, 5.4rem);
+    max-width:16ch;
+    margin-bottom:26px;
+    text-shadow:0 4px 30px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.7);
+  }
+  .hero-sub{
+    font-size:17px;color:var(--ink-muted);max-width:46ch;margin-bottom:36px;font-weight:300;
+    text-shadow:0 2px 16px rgba(0,0,0,0.6);
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+
+  /* light section that parallax-rides up over the pinned video */
+  .hero-reveal{
+    position:relative;z-index:2;background:var(--ink);color:var(--bg);
+    min-height:100vh;display:flex;align-items:center;
+    padding:120px 32px;border-radius:28px 28px 0 0;
+  }
+  .hero-reveal-inner{max-width:var(--container);margin:0 auto;width:100%;}
+  .reveal-eyebrow{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+    color:#8f6a3e;display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .reveal-eyebrow::before{content:'';width:22px;height:1px;background:#8f6a3e;}
+  .hero-reveal h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.9rem);max-width:20ch;margin-bottom:56px;line-height:1.25;letter-spacing:-0.01em;}
+  .stats-card{
+    background:rgba(18,17,16,0.045);border:1px solid rgba(18,17,16,0.12);
+    backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-radius:20px;padding:36px 44px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .stat{border-left:1px solid rgba(18,17,16,0.14);padding-left:24px;}
+  .stat:first-child{border-left:none;padding-left:0;}
+  .stat-num{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.6rem);font-weight:700;color:var(--bg);}
+  .stat-label{font-family:var(--font-mono);font-size:12px;color:#6b6459;margin-top:6px;letter-spacing:0.01em;}
+
+  /* ---------- GENERIC SECTION ---------- */
+  .section{padding:150px 32px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:60px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,3rem);max-width:16ch;}
+  .section-link{
+    font-family:var(--font-mono);font-size:13px;color:var(--accent);
+    display:flex;align-items:center;gap:8px;white-space:nowrap;padding-bottom:6px;border-bottom:1px solid var(--accent);
+  }
+
+  /* ---------- WHY ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;}
+  .why-item{background:var(--bg-panel);padding:40px 30px;transition:background .3s ease;}
+  .why-item:hover{background:var(--bg-panel-2);}
+  .why-icon{width:38px;height:38px;color:var(--accent);margin-bottom:26px;}
+  .why-item h3{font-size:18px;font-weight:600;margin-bottom:14px;line-height:1.25;}
+  .why-item p{font-size:14px;color:var(--ink-muted);line-height:1.7;}
+
+  /* ---------- PROPERTIES ---------- */
+  .prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .prop-card{position:relative;}
+  .prop-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;}
+  .prop-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .prop-card:hover .prop-media img{transform:scale(1.06);}
+  .prop-tag{
+    position:absolute;top:18px;left:18px;z-index:2;
+    background:var(--glass-bg-strong);border:1px solid var(--glass-border);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:8px 14px;border-radius:100px;color:var(--ink);
+  }
+  .prop-info{padding:20px 4px 0;}
+  .prop-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:8px;}
+  .prop-name{font-family:var(--font-display);font-size:16.5px;font-weight:600;line-height:1.35;}
+  .prop-price{font-family:var(--font-display);font-size:16.5px;font-weight:700;color:var(--accent);white-space:nowrap;}
+  .prop-location{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);letter-spacing:0.01em;margin-bottom:16px;}
+  .prop-specs{display:flex;flex-wrap:wrap;gap:16px;}
+  .prop-specs span{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);}
+  .prop-specs svg{width:14px;height:14px;color:var(--ink-faint);flex-shrink:0;}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy{display:grid;grid-template-columns:1.05fr 0.95fr;gap:90px;align-items:center;}
+  .philo-quote{font-size:clamp(1.9rem,3.6vw,3.1rem);margin-bottom:30px;max-width:14ch;}
+  .philo-text{color:var(--ink-muted);font-size:16px;max-width:52ch;margin-bottom:30px;line-height:1.8;}
+  .philo-link{font-family:var(--font-mono);font-size:13px;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:5px;}
+  .philo-media{border-radius:18px;overflow:hidden;aspect-ratio:3/4;}
+  .philo-media img{width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap;}
+  .reviews-top-row{display:flex;align-items:center;gap:28px;margin-bottom:20px;}
+  .reviews-mark{display:flex;align-items:center;gap:9px;color:var(--accent);font-family:var(--font-mono);font-size:11px;letter-spacing:0.03em;}
+  .reviews-mark svg{width:22px;height:22px;flex-shrink:0;}
+  .reviews-title{font-family:var(--font-display);font-weight:800;font-size:clamp(3rem,8vw,6rem);line-height:0.88;letter-spacing:-0.02em;margin-bottom:16px;}
+  .reviews-caption{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);}
+  .reviews-trust{max-width:30ch;color:var(--ink-muted);font-size:14px;line-height:1.6;text-align:right;}
+
+  .reviews-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:repeat(2,1fr);gap:20px;}
+  .review-card{border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px;}
+  .review-card.dark{grid-column:1;background:var(--bg-panel);border:1px solid var(--line);}
+  .review-card.light{grid-column:1;background:var(--ink);color:var(--bg);}
+  .review-card.pos-1{grid-column:1;grid-row:1;}
+  .review-card.pos-2{grid-column:1;grid-row:2;}
+  .review-card.pos-3{grid-column:3;grid-row:1;}
+  .review-card.pos-4{grid-column:3;grid-row:2;}
+  .review-stars{display:flex;gap:3px;color:var(--accent);margin-bottom:18px;}
+  .review-stars svg{width:14px;height:14px;}
+  .review-quote{font-size:14px;line-height:1.65;margin-bottom:26px;}
+  .review-card.dark .review-quote{color:var(--ink-muted);}
+  .review-card.light .review-quote{color:#4f493f;}
+  .review-person{display:flex;align-items:center;gap:12px;}
+  .review-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+  .review-name{font-family:var(--font-display);font-size:13.5px;font-weight:600;}
+  .review-role{font-family:var(--font-mono);font-size:11px;}
+  .review-card.dark .review-role{color:var(--ink-faint);}
+  .review-card.light .review-role{color:#8a8375;}
+
+  .review-feature{grid-column:2;grid-row:1/3;position:relative;border-radius:18px;overflow:hidden;background:var(--bg-panel);border:1px solid var(--line);display:flex;flex-direction:column;}
+  .review-feature-media{position:relative;flex:1;min-height:200px;}
+  .review-feature-media img{width:100%;height:100%;object-fit:cover;}
+  .review-play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:52px;height:52px;border-radius:50%;padding:0;cursor:pointer;
+    background:var(--glass-bg-strong);border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    display:flex;align-items:center;justify-content:center;color:var(--ink);
+  }
+  .review-feature-body{padding:26px;}
+  .review-feature-stats{display:flex;gap:32px;margin:20px 0 22px;padding-top:18px;border-top:1px solid var(--line);}
+  .review-stat-num{font-family:var(--font-display);font-size:21px;font-weight:700;}
+  .review-stat-label{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);margin-top:2px;}
+
+  /* ---------- DISTRICTS ---------- */
+  .districts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .district-card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;}
+  .district-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .district-card:hover img{transform:scale(1.07);}
+  .district-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(18,17,16,0) 40%, rgba(18,17,16,0.9) 100%);
+  }
+  .district-label{
+    position:absolute;left:16px;right:16px;bottom:16px;
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-radius:12px;padding:14px 16px;
+  }
+  .district-label h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+  .district-label p{font-size:12px;color:var(--ink-muted);}
+
+  /* ---------- JOURNAL ---------- */
+  .journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .journal-media{border-radius:14px;overflow:hidden;aspect-ratio:16/10;margin-bottom:20px;}
+  .journal-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .journal-card:hover .journal-media img{transform:scale(1.06);}
+  .journal-date{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);letter-spacing:0.05em;margin-bottom:10px;display:block;}
+  .journal-card h3{font-size:18px;font-weight:600;margin-bottom:10px;line-height:1.3;}
+  .journal-card p{font-size:13.5px;color:var(--ink-muted);line-height:1.6;}
+
+  /* ---------- FINAL CTA ---------- */
+  .cta-final{
+    position:relative;margin:0 32px;border-radius:26px;overflow:hidden;
+    padding:100px 48px;text-align:center;background:var(--bg-panel);
+    border:1px solid var(--line);
+  }
+  .cta-final::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%, rgba(185,144,95,0.14), transparent 60%);
+  }
+  .cta-final-inner{position:relative;max-width:680px;margin:0 auto;}
+  .cta-final h2{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:22px;}
+  .cta-final p{color:var(--ink-muted);font-size:16px;margin-bottom:36px;}
+  .cta-contact{margin-top:34px;font-family:var(--font-mono);font-size:13px;color:var(--ink-muted);display:flex;gap:26px;justify-content:center;flex-wrap:wrap;}
+  .cta-contact a{color:var(--ink);border-bottom:1px solid var(--line);}
+
+  /* ---------- FOOTER ---------- */
+  .footer{position:relative;padding:150px 32px 0;overflow:hidden;}
+  .footer-bg{position:absolute;inset:0;z-index:-2;}
+  .footer-bg img{width:100%;height:100%;object-fit:cover;}
+  .footer-bg-overlay{
+    position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg, var(--bg) 0%, rgba(18,17,16,0.6) 20%, rgba(18,17,16,0.82) 100%);
+  }
+  .footer-top{display:grid;grid-template-columns:1.3fr 0.9fr 0.9fr 0.9fr;gap:36px;padding-bottom:64px;border-bottom:1px solid var(--line);}
+  .footer-tag{color:var(--ink-muted);max-width:34ch;font-size:14px;line-height:1.7;}
+  .footer-heading{font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px;}
+  .footer-col a,.footer-col p{display:block;font-size:14px;color:var(--ink-muted);margin-bottom:12px;}
+  .footer-col a{transition:color .2s ease;}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-word{
+    font-family:var(--font-display);font-weight:800;text-align:center;
+    font-size:clamp(3rem,12.5vw,9.5rem);line-height:0.85;letter-spacing:-0.01em;
+    padding:64px 0 44px;color:var(--ink);
+  }
+  .footer-word span{color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);}
+
+  /* ---------- PROPERTY CARD CTA ---------- */
+  .prop-cta{
+    margin-top:16px;display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--font-mono);font-size:12px;color:var(--accent);
+    background:none;border:none;padding:0;cursor:pointer;
+  }
+  .prop-cta::after{content:'→';transition:transform .2s ease;}
+  .prop-cta:hover::after{transform:translateX(3px);}
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(10,9,8,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    position:relative;width:100%;max-width:760px;max-height:90vh;overflow:auto;
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    display:grid;grid-template-columns:0.9fr 1.1fr;
+  }
+  .modal-media{position:relative;min-height:100%;}
+  .modal-media img{width:100%;height:100%;object-fit:cover;display:block;}
+  .modal-body{padding:46px 42px;display:flex;flex-direction:column;justify-content:center;}
+  .modal-title{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.35;margin-bottom:28px;}
+  .modal-form{display:flex;flex-direction:column;gap:14px;}
+  .modal-form input{
+    padding:15px 18px;border-radius:12px;
+    background:rgba(245,242,236,0.05);border:1px solid var(--glass-border);
+    color:var(--ink);font-family:var(--font-body);font-size:14px;
+  }
+  .modal-form input::placeholder{color:var(--ink-faint);}
+  .modal-form input:focus{outline:none;border-color:var(--accent);}
+  .modal-form button{margin-top:4px;border:none;}
+  .modal-close{
+    position:absolute;top:16px;right:16px;z-index:2;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--glass-bg-strong);border:1px solid var(--glass-border);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;
+  }
+  .modal-success{display:none;font-size:14.5px;color:var(--ink-muted);line-height:1.7;}
+  .modal-success.visible{display:block;}
+  @media (max-width:680px){
+    .modal-box{grid-template-columns:1fr;}
+    .modal-media{min-height:160px;}
+    .modal-body{padding:34px 26px;}
+  }
+
+  /* ---------- LEGAL POPUP ---------- */
+  .footer-legal-links{display:flex;gap:20px;flex-wrap:wrap;}
+  .footer-legal-links a{color:var(--ink-faint);}
+  .footer-legal-links a:hover{color:var(--accent);}
+  .legal-overlay{
+    position:fixed;inset:0;z-index:210;
+    background:rgba(10,9,8,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .legal-overlay.open{display:flex;}
+  .legal-box{
+    position:relative;width:100%;max-width:640px;max-height:82vh;overflow-y:auto;
+    background:var(--bg-panel);border:1px solid var(--line);border-radius:22px;
+    padding:48px 44px;
+  }
+  .legal-title{font-family:var(--font-display);font-size:21px;font-weight:600;margin-bottom:26px;padding-right:30px;line-height:1.3;}
+  .legal-body p{color:var(--ink-muted);font-size:14px;line-height:1.75;margin-bottom:16px;}
+  .legal-body h4{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--ink);margin:22px 0 10px;}
+  .legal-body h4:first-child{margin-top:0;}
+  @media (max-width:640px){
+    .legal-box{padding:36px 24px;}
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .btn:hover{transform:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  @media (max-width:980px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .prop-grid{grid-template-columns:repeat(2,1fr);}
+    .districts-grid{grid-template-columns:repeat(2,1fr);}
+    .journal-grid{grid-template-columns:1fr;}
+    .philosophy{grid-template-columns:1fr;gap:50px;}
+    .philo-media{order:-1;aspect-ratio:16/10;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .stats-card{grid-template-columns:1fr;gap:20px;}
+    .stat{border-left:none;padding-left:0;border-top:1px solid rgba(18,17,16,0.14);padding-top:16px;}
+    .stat:first-child{border-top:none;padding-top:0;}
+    .hero-scroll{height:260vh;}
+    .reviews-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+    .review-feature{grid-column:1/3;grid-row:auto;}
+    .review-card.pos-1,.review-card.pos-2{grid-column:1;grid-row:auto;}
+    .review-card.pos-3,.review-card.pos-4{grid-column:2;grid-row:auto;}
+    .reviews-trust{text-align:left;}
+  }
+  @media (max-width:640px){
+    .section{padding:100px 20px 0;}
+    .wrap,.hero-stage,.nav{padding-left:20px;padding-right:20px;}
+    .why-grid{grid-template-columns:1fr;}
+    .prop-grid{grid-template-columns:1fr;}
+    .districts-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;gap:32px;}
+    .cta-final{padding:70px 26px;margin:0 20px;}
+    .hero-scroll{height:220vh;}
+    .hero-reveal{padding:90px 20px;border-radius:20px 20px 0 0;}
+    .hero-reveal h2{margin-bottom:36px;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .review-feature{grid-column:1;}
+    .review-card.pos-1,.review-card.pos-2,.review-card.pos-3,.review-card.pos-4{grid-column:1;}
+    .reviews-head{flex-direction:column;align-items:flex-start;}
+    .reviews-trust{text-align:left;max-width:none;}
+    .page-header{padding:150px 20px 60px;}
+  }
+
+  /* ---------- PAGE HEADER (subpages) ---------- */
+  .page-header{max-width:var(--container);margin:0 auto;padding:180px 32px 70px;}
+  .page-header h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.4rem,5vw,4rem);margin-bottom:22px;max-width:20ch;}
+  .page-header p{color:var(--ink-muted);font-size:16px;max-width:58ch;line-height:1.7;}
+  .prop-desc{font-size:13.5px;color:var(--ink-muted);line-height:1.6;margin:14px 0 16px;}
+  .prop-more{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--ink);background:var(--glass-bg);border:1px solid var(--glass-border);
+    padding:10px 18px;border-radius:100px;transition:background .2s ease;
+  }
+  .prop-more:hover{background:var(--glass-bg-strong);}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo">FORMA<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="properties.html">Каталог</a></li>
+    <li><a href="index.html#philosophy">Філософія</a></li>
+    <li><a href="index.html#reviews">Відгуки</a></li>
+    <li><a href="index.html#districts">Райони</a></li>
+    <li><a href="journal.html">Журнал</a></li>
+    <li><a href="#footer-contact">Контакти</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-primary" style="padding:11px 22px;font-size:13px;" data-open-modal>Консультація</a>
+    <button class="burger" id="burgerBtn" aria-label="Відкрити меню">☰</button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="properties.html">Каталог</a>
+  <a href="index.html#philosophy">Філософія</a>
+  <a href="index.html#reviews">Відгуки</a>
+  <a href="index.html#districts">Райони</a>
+  <a href="journal.html">Журнал</a>
+  <a href="#footer-contact">Контакти</a>
+  <a href="#" class="btn btn-primary" style="margin-top:10px;" data-open-modal>Консультація</a>
+</div>
+
+<section class="page-header reveal">
+  <p class="eyebrow">Каталог</p>
+  <h1>Усі об'єкти</h1>
+  <p>Повний перелік об'єктів FORMA — від апартаментів у центрі до приватних будинків у преміум-районах Дніпра. Частина пропозицій не публікується у відкритому доступі — щоб побачити її, замовте консультацію.</p>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="prop-grid reveal">
+      <div class="prop-card">
+        <div class="prop-media">
+          <span class="prop-tag">Ексклюзив</span>
+          <img src="https://images.unsplash.com/photo-1757356657991-c3fd6e2e812e?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1757356657991-c3fd6e2e812e?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1757356657991-c3fd6e2e812e?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1757356657991-c3fd6e2e812e?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Пентхаус на Набережній Перемоги" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Пентхаус на Набережній Перемоги</span>
+            <span class="prop-price">$245 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Набережна Перемоги</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>185 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>1 поверх</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>3 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>2 санвузли</span>
+          </div>
+          <p class="prop-desc">Панорамне скління, приватний ліфт до квартири, вид на Дніпро з кожної кімнати.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <span class="prop-tag">Закритий перегляд</span>
+          <img src="https://images.unsplash.com/photo-1678575326996-a1bf09b86158?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1678575326996-a1bf09b86158?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1678575326996-a1bf09b86158?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1678575326996-a1bf09b86158?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Приватний будинок, Шевченківський гай" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Приватний будинок, Шевченківський гай</span>
+            <span class="prop-price">$410 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Шевченківський гай</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>320 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>2 поверхи</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>4 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>3 санвузли</span>
+          </div>
+          <p class="prop-desc">Ділянка в оточенні зелені, окремий гостьовий флігель, приватний в'їзд.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <span class="prop-tag">Нова пропозиція</span>
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Апартаменти в ЖК «Ярд»" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Апартаменти в ЖК «Ярд»</span>
+            <span class="prop-price">$128 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Центр</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>98 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>1 поверх</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>2 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>1 санвузол</span>
+          </div>
+          <p class="prop-desc">Компактне планування без несучих перегородок, підземний паркінг комплексу.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1757359056339-22968344cce6?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Апартаменти на Соборному проспекті" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Апартаменти на Соборному проспекті</span>
+            <span class="prop-price">$195 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Соборний проспект</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>140 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>1 поверх</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>3 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>2 санвузли</span>
+          </div>
+          <p class="prop-desc">Реконструйований будинок початку XX ст., історичний фасад і сучасне планування.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Резиденція в ЖК «Озерка Парк»" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Резиденція в ЖК «Озерка Парк»</span>
+            <span class="prop-price">$265 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Озерка</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>210 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>2 поверхи</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>4 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>2 санвузли</span>
+          </div>
+          <p class="prop-desc">Новий комплекс бізнес-класу, розвинена інфраструктура, закрита територія.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Таунхаус у Шевченківському гаю" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Таунхаус у Шевченківському гаю</span>
+            <span class="prop-price">$340 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Шевченківський гай</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>260 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>3 поверхи</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>4 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>3 санвузли</span>
+          </div>
+          <p class="prop-desc">Приватний двір, окремий вхід, парковка на дві машини.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Апартаменти на Січеславській Набережній" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Апартаменти на Січеславській Набережній</span>
+            <span class="prop-price">$210 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Набережна Перемоги</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>150 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>1 поверх</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>3 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>2 санвузли</span>
+          </div>
+          <p class="prop-desc">Клубний будинок з консьєрж-сервісом, приватний паркінг, панорамні вікна на річку.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <span class="prop-tag">Ексклюзив</span>
+          <img src="https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1706808849780-7a04fbac83ef?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Вілла в Озерці" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Вілла в Озерці</span>
+            <span class="prop-price">$520 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Озерка</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>380 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>2 поверхи</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>5 спалень</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>4 санвузли</span>
+          </div>
+          <p class="prop-desc">Приватна ділянка 12 соток, басейн, гостьовий будинок, ландшафтний дизайн.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1721815693498-cc28507c0ba2?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Пентхаус на Соборному проспекті" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Пентхаус на Соборному проспекті</span>
+            <span class="prop-price">$310 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Соборний проспект</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>175 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>1 поверх</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>3 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>2 санвузли</span>
+          </div>
+          <p class="prop-desc">Останній поверх реконструйованого будинку, приватна тераса на дах.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Таунхаус у ЖК «Ярд»" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Таунхаус у ЖК «Ярд»</span>
+            <span class="prop-price">$245 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Центр</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>190 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>2 поверхи</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>3 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>2 санвузли</span>
+          </div>
+          <p class="prop-desc">Приватний двір, окремий вхід, підземний паркінг комплексу.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <span class="prop-tag">Закритий перегляд</span>
+          <img src="https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Апартаменти в Шевченківському гаю" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Апартаменти в Шевченківському гаю</span>
+            <span class="prop-price">$175 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Шевченківський гай</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>110 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>1 поверх</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>2 спальні</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>1 санвузол</span>
+          </div>
+          <p class="prop-desc">Вид на парк, тиха приватна територія, цілодобова охорона комплексу.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-media">
+          <img src="https://images.unsplash.com/photo-1599777560450-e462cffc5368?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1599777560450-e462cffc5368?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1599777560450-e462cffc5368?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1599777560450-e462cffc5368?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw" alt="Будинок на Набережній Перемоги" width="900" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="prop-info">
+          <div class="prop-head">
+            <span class="prop-name">Будинок на Набережній Перемоги</span>
+            <span class="prop-price">$460 000</span>
+          </div>
+          <div class="prop-location">Дніпро / Набережна Перемоги</div>
+          <div class="prop-specs">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>340 м²</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 2 5l6 3.5L14 5 8 1.5Z"/><path d="M2 8l6 3.5L14 8"/><path d="M2 11l6 3.5L14 11"/></svg>3 поверхи</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="8" width="14" height="5" rx="1"/><rect x="2" y="5" width="4" height="3" rx="1"/><path d="M1 13v1.3M15 13v1.3"/></svg>5 спалень</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V4a1.4 1.4 0 0 1 2.8 0"/><path d="M1 9h14v1.3A3.7 3.7 0 0 1 11.3 14h-6.6A3.7 3.7 0 0 1 1 10.3V9Z"/><path d="M1 14.5v.8M15 14.5v.8"/></svg>3 санвузли</span>
+          </div>
+          <p class="prop-desc">Клубний будинок з приватним причалом, панорамне скління на три сторони.</p>
+          <a href="#" class="prop-more" data-open-modal>Детальніше →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bg">
+    <img src="https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=1800&q=80" srcset="https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=1100&q=80 1100w, https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=1500&q=80 1500w, https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=1800&q=80 1800w" sizes="100vw" alt="Преміум-будинок FORMA у вечірньому освітленні" width="1800" height="1200" loading="lazy" decoding="async">
+  </div>
+  <div class="footer-bg-overlay"></div>
+  <div class="wrap">
+    <div class="footer-top reveal">
+      <div>
+        <p class="eyebrow" style="margin-bottom:16px;">FORMA</p>
+        <p class="footer-tag">Бутикова агенція преміум-нерухомості в Дніпрі. Архітектурна експертиза в кожному об'єкті каталогу.</p>
+        <a href="#" class="btn btn-glass" style="margin-top:22px;padding:12px 22px;font-size:13px;" data-open-modal>Зв'язатися з нами</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Навігація</p>
+        <a href="properties.html">Каталог</a>
+        <a href="index.html#philosophy">Філософія</a>
+        <a href="index.html#districts">Райони</a>
+        <a href="journal.html">Журнал</a>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <p class="footer-heading">Контакти</p>
+        <p>Дніпро, вул. Січеславська Набережна</p>
+        <a href="mailto:hello@forma.dp.ua">hello@forma.dp.ua</a>
+        <a href="tel:+380560000000">+380 (56) 000-00-00</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Соцмережі</p>
+        <!-- TODO: замінити href на реальні посилання -->
+        <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-word">FORMA<span>.</span></div>
+    <div class="footer-bottom">
+      <span>© 2026 FORMA · Дизайн-концепція для портфоліо</span>
+      <div class="footer-legal-links">
+        <a href="#" data-legal="privacy">Політика конфіденційності</a>
+        <a href="#" data-legal="terms">Умови використання</a>
+        <a href="#" data-legal="info">Правова інформація</a>
+        <a href="#" data-legal="cookies">Політика файлів cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Закрити">✕</button>
+    <div class="modal-media">
+      <img src="https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=800&q=80" srcset="https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1453396450673-3fe83d2db2c4?auto=format&fit=crop&w=800&q=80 800w" sizes="(max-width: 680px) 100vw, 340px" alt="Команда FORMA" width="800" height="1000" loading="lazy" decoding="async">
+    </div>
+    <div class="modal-body">
+      <p class="eyebrow" style="margin-bottom:14px;">Зв'язок з командою</p>
+      <h3 class="modal-title">Залиште контакти — ми зв'яжемось найближчим часом</h3>
+      <!-- TODO: форма зараз обробляється лише на фронтенді (JS показує повідомлення-заглушку).
+           Потрібно підключити реальний прийом заявок: action на бекенд/сервіс форм (напр. Formspree) або власний API. -->
+      <form class="modal-form" id="modalForm">
+        <input type="text" name="name" placeholder="Ім'я" required>
+        <input type="tel" name="phone" placeholder="Номер телефону" required>
+        <button type="submit" class="btn btn-primary">Отримати консультацію</button>
+      </form>
+      <div class="modal-success" id="modalSuccess">
+        Дякуємо! Вашу заявку отримано. Ми зв'яжемося з вами найближчим часом.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legal-overlay" id="legalOverlay">
+  <div class="legal-box">
+    <button class="modal-close" id="legalClose" aria-label="Закрити">✕</button>
+    <h3 class="legal-title" id="legalTitle">Політика конфіденційності</h3>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+
+  var heroVideo = document.querySelector('.hero-video');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroVideo && reduceMotion) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  }
+
+  var heroScroll = document.querySelector('.hero-scroll');
+  var heroInner = document.getElementById('heroInner');
+  var heroBg = document.querySelector('.hero-bg');
+  var tickingHero = false;
+  var heroScrollHeight = 0;
+  var viewportHeight = window.innerHeight;
+
+  function measureHero(){
+    if(heroScroll){ heroScrollHeight = heroScroll.offsetHeight; }
+    viewportHeight = window.innerHeight;
+  }
+
+  function updateHeroProgress(){
+    if(!heroScroll || !heroInner || !heroBg) return;
+    var top = heroScroll.getBoundingClientRect().top;
+    var total = heroScrollHeight - viewportHeight;
+    var scrolled = -top;
+    var progress = total > 0 ? Math.min(Math.max(scrolled / total, 0), 1) : 0;
+
+    var textProgress = Math.min(progress / 0.4, 1);
+    heroInner.style.transform = 'translateY(' + (-textProgress * 90) + 'px)';
+    heroInner.style.opacity = String(1 - textProgress);
+
+    var lateProgress = Math.max((progress - 0.55) / 0.45, 0);
+    heroBg.style.transform = 'scale(' + (1 + lateProgress * 0.08) + ')';
+
+    var dayT = progress;
+    var dayBrightness = 1 + (1 - dayT) * 0.55;
+    var nightBrightness = 1 - lateProgress * 0.35;
+    var contrast = 1 - (1 - dayT) * 0.08;
+    var saturate = 1 - (1 - dayT) * 0.15;
+    var sepia = (1 - dayT) * 0.18;
+    var hue = -(1 - dayT) * 6;
+    heroBg.style.filter =
+      'brightness(' + (dayBrightness * nightBrightness) + ') ' +
+      'contrast(' + contrast + ') ' +
+      'saturate(' + saturate + ') ' +
+      'sepia(' + sepia + ') ' +
+      'hue-rotate(' + hue + 'deg)';
+
+    tickingHero = false;
+  }
+
+  function revealAboveFold(){
+    var navEl = document.getElementById('nav');
+    if(navEl){ navEl.classList.add('fonts-ready'); }
+    if(!heroInner) return;
+    if(reduceMotion){
+      heroInner.style.opacity = '1';
+      return;
+    }
+    measureHero();
+    window.addEventListener('scroll', function(){
+      if(!tickingHero){
+        window.requestAnimationFrame(updateHeroProgress);
+        tickingHero = true;
+      }
+    }, {passive:true});
+    window.addEventListener('resize', function(){
+      measureHero();
+      updateHeroProgress();
+    });
+    updateHeroProgress();
+  }
+
+  if(document.fonts && document.fonts.ready){
+    var fontsTimeout = new Promise(function(resolve){ setTimeout(resolve, 1200); });
+    Promise.race([document.fonts.ready, fontsTimeout]).then(revealAboveFold);
+  } else {
+    revealAboveFold();
+  }
+
+  var reviewPlay = document.querySelector('.review-play');
+  if(reviewPlay){
+    reviewPlay.addEventListener('click', function(){
+      var playing = reviewPlay.getAttribute('data-playing') === 'true';
+      reviewPlay.innerHTML = playing
+        ? '<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M4 2l12 7-12 7V2z"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><rect x="3" y="2" width="4" height="14"/><rect x="11" y="2" width="4" height="14"/></svg>';
+      reviewPlay.setAttribute('data-playing', String(!playing));
+    });
+  }
+
+  var modalOverlay = document.getElementById('modalOverlay');
+  var modalClose = document.getElementById('modalClose');
+  var modalForm = document.getElementById('modalForm');
+  var modalSuccess = document.getElementById('modalSuccess');
+
+  function openModal(e){
+    if(e) e.preventDefault();
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-open-modal]').forEach(function(el){
+    el.addEventListener('click', openModal);
+  });
+  if(modalClose){ modalClose.addEventListener('click', closeModal); }
+  if(modalOverlay){
+    modalOverlay.addEventListener('click', function(e){
+      if(e.target === modalOverlay){ closeModal(); }
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal(); }
+  });
+  if(modalForm && modalSuccess){
+    modalForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      modalForm.style.display = 'none';
+      modalSuccess.classList.add('visible');
+    });
+  }
+
+  var legalContent = {
+    privacy: {
+      title: "Політика конфіденційності",
+      body: "<p>FORMA поважає приватність кожного відвідувача сайту. Ця політика пояснює, які дані ми збираємо через форми на сайті та як ми з ними працюємо.</p>" +
+        "<h4>Які дані ми збираємо</h4>" +
+        "<p>Ім'я, номер телефону та, за бажанням, коментар чи питання — лише те, що людина сама вказує у формі консультації.</p>" +
+        "<h4>Як ми використовуємо дані</h4>" +
+        "<p>Виключно для зв'язку щодо консультації, підбору об'єктів та супроводу угоди. Дані не передаються третім особам, окрім випадків, безпосередньо повʼязаних з оформленням угоди (нотаріус, банк) — і лише за окремою згодою.</p>" +
+        "<h4>Зберігання</h4>" +
+        "<p>Дані зберігаються протягом строку, необхідного для обробки заявки, або до моменту, коли людина попросить їх видалити.</p>" +
+        "<h4>Ваші права</h4>" +
+        "<p>Ви можете запросити перегляд, виправлення або видалення своїх даних, написавши на hello@forma.dp.ua.</p>"
+    },
+    terms: {
+      title: "Умови використання",
+      body: "<p>Використовуючи сайт FORMA, ви погоджуєтесь із цими умовами.</p>" +
+        "<h4>Призначення сайту</h4>" +
+        "<p>Сайт є інформаційним ресурсом. Каталог об'єктів не є публічною офертою — ціни, площі та інші характеристики уточнюються під час консультації.</p>" +
+        "<h4>Інтелектуальна власність</h4>" +
+        "<p>Тексти, фотографії та дизайн сайту належать FORMA або використовуються на законних підставах. Копіювання без письмового дозволу заборонено.</p>" +
+        "<h4>Відповідальність</h4>" +
+        "<p>FORMA докладає зусиль, щоб інформація на сайті була точною, але не гарантує відсутність технічних помилок чи змін у наявності об'єктів.</p>" +
+        "<h4>Застосовне право</h4>" +
+        "<p>Ці умови регулюються законодавством України.</p>"
+    },
+    info: {
+      title: "Правова інформація",
+      body: "<p>FORMA — бутикова агенція нерухомості, що працює у преміум-сегменті ринку Дніпра.</p>" +
+        "<h4>Реквізити</h4>" +
+        "<p>Юридична адреса: м. Дніпро, вул. Січеславська Набережна.<br>Email: hello@forma.dp.ua<br>Телефон: +380 (56) 000-00-00</p>" +
+        "<p>Повні реєстраційні дані надаються за запитом під час укладення угоди.</p>" +
+        "<h4>Ліцензування</h4>" +
+        "<p>Діяльність з посередництва у сфері нерухомості здійснюється відповідно до чинного законодавства України.</p>"
+    },
+    cookies: {
+      title: "Політика файлів cookie",
+      body: "<p>Сайт FORMA використовує файли cookie, щоб коректно працювати та покращувати досвід користувачів.</p>" +
+        "<h4>Обов'язкові cookie</h4>" +
+        "<p>Потрібні для базової роботи сайту — навігації, форм та збереження налаштувань сторінки.</p>" +
+        "<h4>Аналітичні cookie</h4>" +
+        "<p>Допомагають зрозуміти, як відвідувачі користуються сайтом, щоб покращувати його структуру та контент.</p>" +
+        "<h4>Керування cookie</h4>" +
+        "<p>Ви можете вимкнути cookie в налаштуваннях браузера — це може вплинути на роботу окремих функцій сайту.</p>"
+    }
+  };
+
+  var legalOverlay = document.getElementById('legalOverlay');
+  var legalClose = document.getElementById('legalClose');
+  var legalTitle = document.getElementById('legalTitle');
+  var legalBody = document.getElementById('legalBody');
+
+  function closeLegal(){
+    legalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-legal]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var doc = legalContent[el.getAttribute('data-legal')];
+      if(!doc) return;
+      legalTitle.textContent = doc.title;
+      legalBody.innerHTML = doc.body;
+      legalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  if(legalClose){ legalClose.addEventListener('click', closeLegal); }
+  if(legalOverlay){
+    legalOverlay.addEventListener('click', function(e){
+      if(e.target === legalOverlay){ closeLegal(); }
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeLegal(); }
+  });
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+  });
+
+  var burger = document.getElementById('burgerBtn');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); });
+  });
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
+
+</body>
+</html>
